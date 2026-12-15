@@ -38,11 +38,17 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
           $hits = git grep -n -I -E '(AIza[0-9A-Za-z\-_]{35}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)' -- ':!tests/**' 2>$null
-          if ($hits) {
+          $rc = $LASTEXITCODE
+          if ($rc -eq 0 -and $hits) {
             throw "Potential secret literal detected:`n$($hits -join "`n")"
           }
+          if ($rc -gt 1) {
+            throw "git grep failed with exit code $rc"
+          }
           Write-Host "PASS: Zero secret literals detected."
+          exit 0
 
   etabs-free-build-and-test:
     name: Build & Test (ETABS-Free .NET 10)
