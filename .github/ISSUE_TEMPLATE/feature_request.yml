@@ -1,0 +1,17 @@
+name: Feature Request
+description: Propose a new MCP tool, design code mapping, or DX improvement.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution & Safety Impact
+    validations:
+      required: true

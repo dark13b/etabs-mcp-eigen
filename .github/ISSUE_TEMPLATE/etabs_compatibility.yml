@@ -1,0 +1,21 @@
+name: ETABS Compatibility Report
+description: Report compatibility findings on an ETABS 22.x or 23.x build.
+title: "[ETABS Compat]: "
+labels: ["etabs-compatibility", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Reminder:** Never attach `ETABSv1.dll` or real project `.EDB` files."
+  - type: input
+    id: etabs-build
+    attributes:
+      label: Exact ETABS Version & Build
+      placeholder: "e.g., ETABS Ultimate 22.6.0 (64-bit)"
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Observed Behavior / OAPI Method Results
+    validations:
+      required: true

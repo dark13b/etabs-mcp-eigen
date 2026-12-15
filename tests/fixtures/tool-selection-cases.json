@@ -1,0 +1,682 @@
+[
+  {
+    "intent": "Check if ETABS is currently running and connected to our MCP session",
+    "expected_primary_tool": "get_etabs_status",
+    "acceptable_alternate_tools": ["get_session_info"],
+    "forbidden_tools": ["start_etabs", "attach_to_etabs", "close_etabs"],
+    "category": "connection/lifecycle",
+    "short_reason": "Read-only status check for live ETABS process connection"
+  },
+  {
+    "intent": "Launch a new ETABS 22 application process to start working on a building model",
+    "expected_primary_tool": "start_etabs",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["attach_to_etabs", "close_etabs", "open_model"],
+    "category": "connection/lifecycle",
+    "short_reason": "Starts a server-owned ETABS instance"
+  },
+  {
+    "intent": "Connect the MCP server to an already running ETABS window opened by the engineer",
+    "expected_primary_tool": "attach_to_etabs",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["start_etabs", "close_etabs", "open_model"],
+    "category": "connection/lifecycle",
+    "short_reason": "Attaches API access to existing user-owned ETABS process"
+  },
+  {
+    "intent": "Release the ETABS API session without terminating the running ETABS application",
+    "expected_primary_tool": "disconnect",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["close_etabs", "start_etabs"],
+    "category": "connection/lifecycle",
+    "short_reason": "Disconnects API without killing the process"
+  },
+  {
+    "intent": "Open the structural project file Tower_Rev3.EDB from the project folder",
+    "expected_primary_tool": "open_model",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["create_model", "save_model_as", "start_etabs"],
+    "category": "model lifecycle",
+    "short_reason": "Opens an existing model file"
+  },
+  {
+    "intent": "Start a fresh blank building model with metric kN-m-C units",
+    "expected_primary_tool": "create_model",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["open_model", "save_model_as"],
+    "category": "model lifecycle",
+    "short_reason": "Creates a new blank model"
+  },
+  {
+    "intent": "Save the current building model under a new filename Final_Design_v1.EDB",
+    "expected_primary_tool": "save_model_as",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["open_model", "create_model"],
+    "category": "model lifecycle",
+    "short_reason": "Saves current model to a specified path"
+  },
+  {
+    "intent": "Get a confirmation token to safely close the open server-owned ETABS session",
+    "expected_primary_tool": "prepare_close_etabs",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["close_etabs", "disconnect"],
+    "category": "connection/lifecycle",
+    "short_reason": "Generates required confirmation token before closing"
+  },
+  {
+    "intent": "Shut down the server-owned ETABS process using the provided close confirmation token",
+    "expected_primary_tool": "close_etabs",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["disconnect", "start_etabs"],
+    "category": "connection/lifecycle",
+    "short_reason": "Closes server-owned ETABS process"
+  },
+  {
+    "intent": "Check the current session state and model revision from local server cache without calling ETABS COM API",
+    "expected_primary_tool": "get_session_info",
+    "acceptable_alternate_tools": ["get_etabs_status"],
+    "forbidden_tools": ["start_etabs", "attach_to_etabs"],
+    "category": "connection/lifecycle",
+    "short_reason": "Returns local session state snapshot without external API roundtrip"
+  },
+  {
+    "intent": "Get high-level statistics of the model: total stories, frames, areas, and units",
+    "expected_primary_tool": "get_model_summary",
+    "acceptable_alternate_tools": ["get_file_info"],
+    "forbidden_tools": ["list_stories", "list_frames", "list_areas"],
+    "category": "model inspection",
+    "short_reason": "Returns aggregate object counts and summary"
+  },
+  {
+    "intent": "Check the file size, last modified timestamp, and disk path of the active model",
+    "expected_primary_tool": "get_file_info",
+    "acceptable_alternate_tools": ["get_model_summary"],
+    "forbidden_tools": ["open_model", "save_model_as"],
+    "category": "model inspection",
+    "short_reason": "Inspects physical model file metadata on disk"
+  },
+  {
+    "intent": "Find out what force, length, and temperature unit system is currently set in ETABS",
+    "expected_primary_tool": "get_units",
+    "acceptable_alternate_tools": ["get_model_summary"],
+    "forbidden_tools": ["create_model"],
+    "category": "model inspection",
+    "short_reason": "Inspects active model units"
+  },
+  {
+    "intent": "Inspect active design codes for concrete, steel, and composite structures",
+    "expected_primary_tool": "get_design_preferences",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["run_design", "get_design_status"],
+    "category": "model inspection",
+    "short_reason": "Reads configured design codes from model"
+  },
+  {
+    "intent": "Check the mass source settings, including element mass, additional mass, and load pattern multipliers",
+    "expected_primary_tool": "get_mass_source",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["set_mass_source", "list_load_patterns"],
+    "category": "model inspection",
+    "short_reason": "Reads mass source definition without modifying"
+  },
+  {
+    "intent": "Inspect local axes, end releases, rigid end offsets, and modifiers for column frame C12",
+    "expected_primary_tool": "get_object_details",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_frames", "list_frame_sections"],
+    "category": "model inspection",
+    "short_reason": "Inspects detailed assignments of a specific frame"
+  },
+  {
+    "intent": "Inspect detailed properties, diaphragm assignment, and pier/spandrel label for area slab S4",
+    "expected_primary_tool": "get_object_details",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_areas", "list_slab_sections"],
+    "category": "model inspection",
+    "short_reason": "Inspects detailed assignments of a specific area object"
+  },
+  {
+    "intent": "List all stories with their elevations and story heights in the building",
+    "expected_primary_tool": "list_stories",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_stories", "get_model_summary"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists story definitions with elevations and heights"
+  },
+  {
+    "intent": "Retrieve a list of joint points in the model and their X, Y, Z coordinates",
+    "expected_primary_tool": "list_points",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_point", "list_restraints"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists joint point coordinates"
+  },
+  {
+    "intent": "Find all support points that have fixed or pinned restraints assigned",
+    "expected_primary_tool": "list_restraints",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["assign_restraint", "list_points"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists restrained points and degrees of freedom"
+  },
+  {
+    "intent": "List all frame elements in the model with their start/end joints and section names",
+    "expected_primary_tool": "list_frames",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_frame", "list_frame_sections"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists frame elements connectivity and assigned section"
+  },
+  {
+    "intent": "List all frame section property definitions available in the model like W14X90 or C500x500",
+    "expected_primary_tool": "list_frame_sections",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_frames", "add_frame_section"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists cross-section catalog definitions"
+  },
+  {
+    "intent": "List all floor slab property definitions and thicknesses",
+    "expected_primary_tool": "list_slab_sections",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_wall_sections", "list_areas", "add_slab_section"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists slab section definitions"
+  },
+  {
+    "intent": "List all concrete shear wall section property definitions",
+    "expected_primary_tool": "list_wall_sections",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_slab_sections", "list_areas", "add_wall_section"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists wall section definitions"
+  },
+  {
+    "intent": "List all area objects in the structure with their corner points and assigned properties",
+    "expected_primary_tool": "list_areas",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_slab_sections", "list_wall_sections", "add_area"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists area objects and their boundary coordinates"
+  },
+  {
+    "intent": "List all two-joint link objects in the structure",
+    "expected_primary_tool": "list_links",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_link_properties", "list_frames"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists link elements and assigned properties"
+  },
+  {
+    "intent": "List defined link property types and their stiffness definitions",
+    "expected_primary_tool": "list_link_properties",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_links"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists link property definitions"
+  },
+  {
+    "intent": "List the Cartesian and cylindrical grid systems in the model",
+    "expected_primary_tool": "list_grid_systems",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_grid_system"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists grid system coordinates and rotations"
+  },
+  {
+    "intent": "List all floor diaphragm definitions and check if they are rigid or semi-rigid",
+    "expected_primary_tool": "list_diaphragms",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_diaphragm", "assign_diaphragm"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists diaphragm definitions and rigidity"
+  },
+  {
+    "intent": "List all defined shear wall pier labels in the building",
+    "expected_primary_tool": "list_pier_labels",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_pier_label", "assign_pier_label", "list_spandrel_labels"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists pier label definitions"
+  },
+  {
+    "intent": "List all defined shear wall spandrel beam labels",
+    "expected_primary_tool": "list_spandrel_labels",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_spandrel_label", "assign_spandrel_label", "list_pier_labels"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists spandrel label definitions"
+  },
+  {
+    "intent": "List all named object groups defined in the ETABS model",
+    "expected_primary_tool": "list_groups",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_frames", "list_areas"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists group definitions"
+  },
+  {
+    "intent": "List all defined load patterns like DEAD, LIVE, WIND_X, EQX and their self-weight multipliers",
+    "expected_primary_tool": "list_load_patterns",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_load_pattern", "list_load_cases", "list_load_combos"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists load pattern definitions"
+  },
+  {
+    "intent": "List all linear static, modal, and response spectrum analysis load cases",
+    "expected_primary_tool": "list_load_cases",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_load_case", "list_load_patterns", "list_load_combos"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists analysis load cases"
+  },
+  {
+    "intent": "List all load combinations defined for structural design",
+    "expected_primary_tool": "list_load_combos",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_load_combo", "list_load_cases"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists design load combination definitions"
+  },
+  {
+    "intent": "List all material definitions in the model such as C30/37 concrete or Grade 50 steel",
+    "expected_primary_tool": "list_materials",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_material", "list_frame_sections"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists material property definitions"
+  },
+  {
+    "intent": "List code-based automated seismic and wind lateral load generator definitions per load pattern",
+    "expected_primary_tool": "list_auto_lateral_definitions",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_load_assignments", "list_load_patterns"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists auto-lateral load definitions"
+  },
+  {
+    "intent": "List all explicitly assigned point loads, frame distributed loads, and area uniform loads",
+    "expected_primary_tool": "list_load_assignments",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["assign_load", "list_auto_lateral_definitions"],
+    "category": "geometry/model reads",
+    "short_reason": "Lists explicit load assignments to structural objects"
+  },
+  {
+    "intent": "Define a new concrete material C35 with E=33 GPa and Poisson ratio 0.2",
+    "expected_primary_tool": "add_material",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_materials", "add_frame_section"],
+    "category": "editing",
+    "short_reason": "Creates a new material property"
+  },
+  {
+    "intent": "Add a new rectangular concrete column section C600x600 with depth 0.6m and width 0.6m",
+    "expected_primary_tool": "add_frame_section",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_frame_sections", "add_slab_section"],
+    "category": "editing",
+    "short_reason": "Creates a new frame section property"
+  },
+  {
+    "intent": "Add a new 200mm thick concrete floor slab section SLAB200",
+    "expected_primary_tool": "add_slab_section",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_wall_section", "list_slab_sections"],
+    "category": "editing",
+    "short_reason": "Creates a new slab section property"
+  },
+  {
+    "intent": "Add a new 250mm thick shear wall section WALL250",
+    "expected_primary_tool": "add_wall_section",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_slab_section", "list_wall_sections"],
+    "category": "editing",
+    "short_reason": "Creates a new wall section property"
+  },
+  {
+    "intent": "Create a new joint point at coordinates (6.0, 4.5, 3.0)",
+    "expected_primary_tool": "add_point",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_points", "add_frame"],
+    "category": "editing",
+    "short_reason": "Creates a point object"
+  },
+  {
+    "intent": "Draw a new column frame from point P1 to point P2 using section C600x600",
+    "expected_primary_tool": "add_frame",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_frames", "add_frame_section"],
+    "category": "editing",
+    "short_reason": "Creates a frame member connecting two points"
+  },
+  {
+    "intent": "Draw a slab area element bounded by corner points P1, P2, P3, P4",
+    "expected_primary_tool": "add_area",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_areas", "add_slab_section"],
+    "category": "editing",
+    "short_reason": "Creates an area element from corner points"
+  },
+  {
+    "intent": "Define a new semi-rigid floor diaphragm D2",
+    "expected_primary_tool": "add_diaphragm",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["assign_diaphragm", "list_diaphragms"],
+    "category": "editing",
+    "short_reason": "Creates a diaphragm definition"
+  },
+  {
+    "intent": "Create a new shear wall pier label P10",
+    "expected_primary_tool": "add_pier_label",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["assign_pier_label", "list_pier_labels"],
+    "category": "editing",
+    "short_reason": "Creates a pier label definition"
+  },
+  {
+    "intent": "Create a new spandrel beam label S5 for multi-story framing",
+    "expected_primary_tool": "add_spandrel_label",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["assign_spandrel_label", "list_spandrel_labels"],
+    "category": "editing",
+    "short_reason": "Creates a spandrel label definition"
+  },
+  {
+    "intent": "Add a Cartesian grid system rotated 15 degrees",
+    "expected_primary_tool": "add_grid_system",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_grid_systems"],
+    "category": "editing",
+    "short_reason": "Creates a grid system"
+  },
+  {
+    "intent": "Define the building story levels: Story1 (3.5m), Story2 (3.0m), Story3 (3.0m)",
+    "expected_primary_tool": "add_stories",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_stories"],
+    "category": "editing",
+    "short_reason": "Defines story levels and heights"
+  },
+  {
+    "intent": "Create a new LIVE load pattern with self-weight multiplier 0",
+    "expected_primary_tool": "add_load_pattern",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_load_patterns", "add_load_case"],
+    "category": "editing",
+    "short_reason": "Creates a load pattern"
+  },
+  {
+    "intent": "Add a linear static load case named LC_LIVE that applies the LIVE load pattern with factor 1.0",
+    "expected_primary_tool": "add_load_case",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_load_pattern", "add_load_combo"],
+    "category": "editing",
+    "short_reason": "Creates a static load case"
+  },
+  {
+    "intent": "Define an ultimate load combination 1.2*DEAD + 1.6*LIVE",
+    "expected_primary_tool": "add_load_combo",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_load_case", "list_load_combos"],
+    "category": "editing",
+    "short_reason": "Creates a load combination"
+  },
+  {
+    "intent": "Fix all 6 degrees of freedom at foundation base point P_BASE",
+    "expected_primary_tool": "assign_restraint",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_restraints", "add_point"],
+    "category": "editing",
+    "short_reason": "Assigns support boundary restraint fixity"
+  },
+  {
+    "intent": "Assign diaphragm D1 to floor slab area AREA1",
+    "expected_primary_tool": "assign_diaphragm",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_diaphragm", "list_diaphragms"],
+    "category": "editing",
+    "short_reason": "Assigns diaphragm constraint to an area"
+  },
+  {
+    "intent": "Assign pier label P1 to wall area AREA_WALL_1",
+    "expected_primary_tool": "assign_pier_label",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_pier_label", "list_pier_labels"],
+    "category": "editing",
+    "short_reason": "Assigns pier label to wall area"
+  },
+  {
+    "intent": "Assign spandrel label S1 to coupling beam area AREA_SPANDREL_1",
+    "expected_primary_tool": "assign_spandrel_label",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["add_spandrel_label", "list_spandrel_labels"],
+    "category": "editing",
+    "short_reason": "Assigns spandrel label to area"
+  },
+  {
+    "intent": "Apply a uniform downward pressure load of 3.5 kN/m2 on floor slab AREA1 under pattern LIVE",
+    "expected_primary_tool": "assign_load",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["list_load_assignments", "add_load_pattern"],
+    "category": "editing",
+    "short_reason": "Assigns uniform area load"
+  },
+  {
+    "intent": "Configure the mass source to include dead load and 25% of live load",
+    "expected_primary_tool": "set_mass_source",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["get_mass_source", "list_load_patterns"],
+    "category": "editing",
+    "short_reason": "Updates mass source configuration"
+  },
+  {
+    "intent": "Validate and preview a batch of frame section reassignments and end release changes before applying them",
+    "expected_primary_tool": "preview_change_set",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["apply_change_set", "restore_backup"],
+    "category": "change sets",
+    "short_reason": "Previews a change set batch and returns confirmation token"
+  },
+  {
+    "intent": "Execute and commit a verified change set using its confirmation token",
+    "expected_primary_tool": "apply_change_set",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["preview_change_set", "restore_backup"],
+    "category": "change sets",
+    "short_reason": "Applies confirmed mutation batch with automatic backup"
+  },
+  {
+    "intent": "Roll back the model to the backup file created prior to the last failed mutation",
+    "expected_primary_tool": "restore_backup",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["apply_change_set", "preview_change_set"],
+    "category": "backup/recovery",
+    "short_reason": "Restores model from a backup file"
+  },
+  {
+    "intent": "Check if the model has valid load cases and geometry ready for solving before running the analysis",
+    "expected_primary_tool": "validate_model",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["run_analysis", "get_analysis_status"],
+    "category": "analysis execution",
+    "short_reason": "Validates model readiness without launching solver"
+  },
+  {
+    "intent": "Start running the structural finite element analysis solver for all selected load cases",
+    "expected_primary_tool": "run_analysis",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["validate_model", "run_design", "get_analysis_status"],
+    "category": "analysis execution",
+    "short_reason": "Launches asynchronous analysis job"
+  },
+  {
+    "intent": "Poll the running analysis job to check if the solver has completed or if there were solver errors",
+    "expected_primary_tool": "get_analysis_status",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["run_analysis", "cancel_analysis"],
+    "category": "analysis execution",
+    "short_reason": "Checks progress of submitted analysis job"
+  },
+  {
+    "intent": "Check if analysis job job_12345 can be cancelled",
+    "expected_primary_tool": "cancel_analysis",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["run_analysis", "get_analysis_status"],
+    "category": "analysis execution",
+    "short_reason": "Queries cancellation status for an analysis job"
+  },
+  {
+    "intent": "Get total base shear and overturning moments for the entire building under earthquake case EQX",
+    "expected_primary_tool": "get_base_reactions",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_joint_reactions", "get_frame_forces"],
+    "category": "analysis results",
+    "short_reason": "Reads integrated base reaction forces and moments"
+  },
+  {
+    "intent": "Check the lateral displacement and drift translation of roof joint point P_ROOF under wind load",
+    "expected_primary_tool": "get_joint_displacements",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_joint_reactions", "get_story_drifts"],
+    "category": "analysis results",
+    "short_reason": "Reads translations and rotations for a point joint"
+  },
+  {
+    "intent": "Get the foundation column reaction forces Fx, Fy, Fz and moments Mx, My, Mz at base support point P1",
+    "expected_primary_tool": "get_joint_reactions",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_base_reactions", "get_joint_displacements"],
+    "category": "analysis results",
+    "short_reason": "Reads support reactions for a specific restrained point"
+  },
+  {
+    "intent": "Extract internal shear forces V2, V3 and bending moments M2, M3 along beam B10 under combination COMB1",
+    "expected_primary_tool": "get_frame_forces",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_area_forces", "get_pier_forces"],
+    "category": "analysis results",
+    "short_reason": "Reads station internal forces and moments along a frame"
+  },
+  {
+    "intent": "Get internal membrane forces F11, F22, F12 and out-of-plane moments M11, M22 in slab area A1",
+    "expected_primary_tool": "get_area_forces",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_frame_forces", "get_shell_stresses"],
+    "category": "analysis results",
+    "short_reason": "Reads internal forces in shell area objects"
+  },
+  {
+    "intent": "Extract shell principal stresses S-Top, S-Bot, and S-Avg for slab panel AREA_SLAB_2",
+    "expected_primary_tool": "get_shell_stresses",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_area_forces", "get_frame_forces"],
+    "category": "analysis results",
+    "short_reason": "Reads top/bottom shell surface stresses"
+  },
+  {
+    "intent": "Get the integrated total axial force, shear force, and overturning moment for core shear wall pier P1",
+    "expected_primary_tool": "get_pier_forces",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_frame_forces", "get_spandrel_forces", "get_area_forces"],
+    "category": "analysis results",
+    "short_reason": "Reads integrated pier forces and moments for a pier label"
+  },
+  {
+    "intent": "Get the integrated shear force and bending moment for coupling beam spandrel label S1",
+    "expected_primary_tool": "get_spandrel_forces",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_pier_forces", "get_frame_forces"],
+    "category": "analysis results",
+    "short_reason": "Reads integrated forces for a spandrel label"
+  },
+  {
+    "intent": "Check inter-story drift ratios across all stories to ensure code drift limit compliance",
+    "expected_primary_tool": "get_story_drifts",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_joint_displacements", "get_base_reactions"],
+    "category": "analysis results",
+    "short_reason": "Reads story drift ratios and controlling point coordinates"
+  },
+  {
+    "intent": "Check dynamic modal periods, frequencies, and cumulative mass participation Ux, Uy, Uz across modes",
+    "expected_primary_tool": "get_modal_participation",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_story_drifts", "get_frame_forces"],
+    "category": "analysis results",
+    "short_reason": "Reads modal periods and participating mass ratios"
+  },
+  {
+    "intent": "Run the steel frame code check and design calculations in ETABS",
+    "expected_primary_tool": "run_design",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["run_analysis", "get_steel_design_summary"],
+    "category": "design execution",
+    "short_reason": "Launches structural frame design"
+  },
+  {
+    "intent": "Run concrete frame and beam reinforcement design in ETABS",
+    "expected_primary_tool": "run_design",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["run_analysis", "get_concrete_beam_design_summary"],
+    "category": "design execution",
+    "short_reason": "Launches concrete member design"
+  },
+  {
+    "intent": "Check if the concrete or steel design calculation job has finished running",
+    "expected_primary_tool": "get_design_status",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["get_analysis_status", "run_design"],
+    "category": "design execution",
+    "short_reason": "Polls status of active design job"
+  },
+  {
+    "intent": "Get the steel frame design P-M-M interaction ratios, governing load combo, and pass/fail status for column C1",
+    "expected_primary_tool": "get_steel_design_summary",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_concrete_column_design_summary", "run_design"],
+    "category": "design results",
+    "short_reason": "Reads steel member design summary for a frame"
+  },
+  {
+    "intent": "Get top and bottom flexural rebar areas and shear stirrup spacing required for concrete beam B1",
+    "expected_primary_tool": "get_concrete_beam_design_summary",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_concrete_column_design_summary", "get_steel_design_summary"],
+    "category": "design results",
+    "short_reason": "Reads concrete beam reinforcement design summary"
+  },
+  {
+    "intent": "Get required longitudinal steel area, P-M-M interaction ratio, and shear rebar for concrete column C5",
+    "expected_primary_tool": "get_concrete_column_design_summary",
+    "acceptable_alternate_tools": ["get_result_page"],
+    "forbidden_tools": ["get_concrete_beam_design_summary", "get_steel_design_summary"],
+    "category": "design results",
+    "short_reason": "Reads concrete column reinforcement design summary"
+  },
+  {
+    "intent": "Drill down into stored result handle res_12345 to get the top 5 highest bending moment M3 rows with projected columns object_name, station, M3",
+    "expected_primary_tool": "get_result_page",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["get_frame_forces", "run_analysis"],
+    "category": "result handles",
+    "short_reason": "Queries stored result handle with filtering, column projection, and ranking without rereading ETABS"
+  },
+  {
+    "intent": "Filter stored result handle res_abcde for Story 3 X-direction story drifts only",
+    "expected_primary_tool": "get_result_page",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["get_story_drifts"],
+    "category": "result handles",
+    "short_reason": "Filters stored result handle by story and direction"
+  },
+  {
+    "intent": "Fetch the next page of rows from stored result handle res_xyz using pagination cursor",
+    "expected_primary_tool": "get_result_page",
+    "acceptable_alternate_tools": [],
+    "forbidden_tools": ["run_analysis", "get_frame_forces"],
+    "category": "result handles",
+    "short_reason": "Paginates through stored result handle"
+  }
+]

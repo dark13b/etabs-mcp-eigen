@@ -1,0 +1,28 @@
+ETABS MCP — Eigen (ETABS MCP Server)
+Copyright 2026 Hasan Zayni
+
+This software is licensed under the MIT License.
+See the LICENSE file in the repository root for full terms.
+
+===============================================================================
+TRADEMARK & NON-AFFILIATION NOTICE
+===============================================================================
+CSI, Computers and Structures, Inc., and ETABS are registered trademarks of
+Computers and Structures, Inc.
+
+This project is an independent open-source project and is NOT affiliated with,
+endorsed by, sponsored by, or officially supported by Computers and Structures,
+Inc.
+
+This repository does NOT include, bundle, or distribute CSI proprietary
+binaries (including ETABSv1.dll or CSiAPIv1.dll), CSI documentation, or ETABS
+licenses. Users must supply their own validly licensed local installation of
+CSI ETABS.
+
+===============================================================================
+STRUCTURAL ENGINEERING DISCLAIMER & NO WARRANTY
+===============================================================================
+This software performs NO independent structural engineering judgment. All
+outputs must be independently checked and verified by a qualified, licensed
+structural engineer (Engineer of Record) before any design, code-compliance,
+or construction decision. Provided "AS IS", without warranty of any kind.

@@ -1,0 +1,69 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <!-- xunit 2.9.3: 2.5.3 dragged in NETStandard.Library 1.6.1, which pulled the
+         vulnerable System.Net.Http 4.3.0 and System.Text.RegularExpressions 4.3.0
+         transitively into every test project. -->
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EtabsMcp.Domain\EtabsMcp.Domain.csproj" />
+    <ProjectReference Include="..\..\src\EtabsMcp.Application\EtabsMcp.Application.csproj" />
+  </ItemGroup>
+
+  <!--
+    Compile-include pure Domain + Application unit tests (zero dependency on
+    EtabsMcp.Etabs or CSI's ETABSv1.dll) so contributors and hosted CI runners
+    without an ETABS installation can build and verify the core safety,
+    pagination, unit-conversion, change-set, and audit test suite.
+  -->
+  <ItemGroup>
+    <Compile Include="..\EtabsMcp.UnitTests\AnalysisJobServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\AnalysisResultsServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ChangeSetServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\CloseSafetyPolicyTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\CompactResultTableTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ConfigurationTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ConfirmationTokenStoreTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ConnectionServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\CursorPaginatorTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\DesignJobServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\HumanApprovalSecurityTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\JsonlAuditLogTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ModelEditingServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ModelFingerprintTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ModelInspectionServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ModelNameFilterTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ModelTextSanitizerTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\PathAllowlistTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\PermissionPolicyTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\Phase4McpIntegrationTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\Phase6PerformanceOptimizationTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ResultPresentationServiceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ResultQueryTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ResultStorePerformanceTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\ResultStoreTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\S04SecurityAndCacheFreshnessTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\SessionStateMachineTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\TargetedReadersAndCacheTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\TelemetryAndAuditSanitizationTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\UnitConverterTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\Wave18BatchOptimizationTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\Wave2ResponseOptimizationTests.cs" Link="Unit\%(Filename)%(Extension)" />
+    <Compile Include="..\EtabsMcp.UnitTests\Wave2WorkflowsTests.cs" Link="Unit\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

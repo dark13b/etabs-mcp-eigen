@@ -1,0 +1,28 @@
+namespace EtabsMcp.Domain.Inspection;
+
+public sealed record ModelInspectionSnapshot(
+    ModelFileInfo File,
+    PresentUnitSystem PresentUnits,
+    IReadOnlyList<StoryInfo> Stories,
+    ModelObjectCounts Counts,
+    IReadOnlyList<PointInfo>? Points = null,
+    IReadOnlyList<PointRestraintInfo>? Restraints = null,
+    IReadOnlyList<FrameInfo>? Frames = null,
+    IReadOnlyList<FrameSectionInfo>? FrameSections = null,
+    IReadOnlyList<LoadPatternInfo>? LoadPatterns = null,
+    IReadOnlyList<NamedTypeInfo>? Materials = null,
+    IReadOnlyList<NamedTypeInfo>? LoadCases = null,
+    IReadOnlyList<NamedTypeInfo>? LoadCombinations = null,
+    IReadOnlyList<NamedTypeInfo>? Groups = null,
+    IReadOnlyList<DiaphragmInfo>? Diaphragms = null,
+    IReadOnlyList<NamedTypeInfo>? PierLabels = null,
+    IReadOnlyList<NamedTypeInfo>? SpandrelLabels = null,
+    IReadOnlyList<GridSystemInfo>? GridSystems = null,
+    IReadOnlyList<AreaInfo>? Areas = null,
+    IReadOnlyList<LinkInfo>? Links = null,
+    IReadOnlyList<NamedTypeInfo>? AreaSections = null,
+    IReadOnlyList<NamedTypeInfo>? LinkProperties = null,
+    MassSourceInfo? MassSource = null,
+    DesignPreferencesInfo? DesignPreferences = null,
+    IReadOnlyList<ObjectDetailsInfo>? ObjectDetails = null,
+    IReadOnlyList<LoadAssignmentInfo>? LoadAssignments = null);

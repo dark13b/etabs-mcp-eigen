@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a software defect, crash, COM error, or MCP protocol issue.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Reminder:** Never attach real client `.EDB` models, CSI binaries, or private local paths."
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Synthetic Reproduction Steps
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11 x64 | ETABS 22.7.0 | .NET 10.0.402 | Claude Desktop"
+    validations:
+      required: true

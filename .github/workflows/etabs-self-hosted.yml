@@ -1,0 +1,43 @@
+name: Self-Hosted Windows CI (ETABS 22)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: etabs-self-hosted-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  offline-suite-with-etabs-sdk:
+    name: Full Offline Build & Test (Requires Local ETABSv1.dll)
+    runs-on: [self-hosted, windows, x64, etabs]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Verify local licensed ETABSv1.dll is present
+        shell: pwsh
+        run: |
+          $etabsDir = if ($env:ETABS_INSTALL_DIR) { $env:ETABS_INSTALL_DIR } else { "C:\Program Files\Computers and Structures\ETABS 22" }
+          $dllPath = Join-Path $etabsDir "ETABSv1.dll"
+          if (-not (Test-Path -LiteralPath $dllPath)) {
+            throw "ETABSv1.dll not found at '$dllPath'. Set ETABS_INSTALL_DIR on this self-hosted runner."
+          }
+
+      - name: Restore & build full solution (Release)
+        run: |
+          dotnet restore EtabsMcp.sln
+          dotnet build EtabsMcp.sln --configuration Release --no-restore
+
+      - name: Run full offline test suite
+        run: dotnet test EtabsMcp.sln --configuration Release --no-build --filter "Category!=RequiresEtabs" --verbosity minimal
+
+      - name: Verify ReadyToRun win-x64 publish
+        shell: pwsh
+        run: ./tools/publish-win-x64.ps1

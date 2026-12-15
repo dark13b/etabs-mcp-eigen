@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "ETABS MCP — Eigen"
+repository-code: "https://github.com/dark13b/etabs-mcp-eigen"
+message: "If you use this software in research or engineering workflows, please cite it using these metadata."
+type: software
+authors:
+  - family-names: "Zayni"
+    given-names: "Hasan"
+version: "0.1.0-preview"
+date-released: "2026-12-15"
+license: "MIT"
+keywords:
+  - "structural-engineering"
+  - "etabs"
+  - "model-context-protocol"
+  - "mcp"
+  - "dotnet"

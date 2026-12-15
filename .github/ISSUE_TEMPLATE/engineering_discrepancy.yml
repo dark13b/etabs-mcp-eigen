@@ -1,0 +1,27 @@
+name: Engineering Discrepancy
+description: Report a numerical, unit, sign-convention, or design-output mismatch vs. ETABS GUI.
+title: "[Engineering]: "
+labels: ["engineering-fidelity", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Reminder:** Describe a minimal synthetic reproduction only — never attach proprietary client `.EDB` files."
+  - type: input
+    id: etabs-version
+    attributes:
+      label: ETABS Version & Active Units
+      placeholder: "ETABS 22.7.0 | kN, m, C"
+    validations:
+      required: true
+  - type: input
+    id: tool-name
+    attributes:
+      label: Affected MCP Tool(s)
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: ETABS GUI Value vs. MCP JSON Output
+    validations:
+      required: true

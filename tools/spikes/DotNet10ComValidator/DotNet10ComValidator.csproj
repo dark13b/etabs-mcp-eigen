@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\EtabsMcp.Etabs\EtabsMcp.Etabs.csproj" />
+    <ProjectReference Include="..\..\..\src\EtabsMcp.Application\EtabsMcp.Application.csproj" />
+    <ProjectReference Include="..\..\..\src\EtabsMcp.Domain\EtabsMcp.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="ETABSv1">
+      <HintPath>$(EtabsInstallDir)\ETABSv1.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

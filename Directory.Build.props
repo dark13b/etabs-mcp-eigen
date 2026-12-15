@@ -1,0 +1,20 @@
+<Project>
+  <!-- Shared by every project under this root; a project's own PropertyGroup overrides these. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!--
+    Where to find CSI's ETABSv1.dll at compile time (for the projects that
+    reference it by HintPath). Same ETABS_INSTALL_DIR environment variable
+    EtabsAssemblyResolver probes at runtime, so one setting covers both.
+    Defaults to the standard CSI ETABS 22 install directory; override via
+    ETABS_INSTALL_DIR for any other install location.
+  -->
+  <PropertyGroup>
+    <EtabsInstallDir Condition="'$(EtabsInstallDir)' == ''">$(ETABS_INSTALL_DIR)</EtabsInstallDir>
+    <EtabsInstallDir Condition="'$(EtabsInstallDir)' == ''">C:\Program Files\Computers and Structures\ETABS 22</EtabsInstallDir>
+  </PropertyGroup>
+</Project>
